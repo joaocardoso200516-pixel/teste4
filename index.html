@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete Delivery Pro</title>
+    
+    <!-- Link para o Manifesto do Aplicativo -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/jpeg" href="https://images.unsplash.com/photo-1550547660-d9450f859349">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 15px;
+            background-color: #121212;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1550547660-d9450f859349');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .caixa-transparente, .caixa-boas-vindas {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .caixa-boas-vindas {
+            background: rgba(20, 20, 30, 0.65);
+            border: 1px solid rgba(255, 187, 59, 0.3);
+        }
+
+        h1, h2, h3, p {
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #ffbb3b;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #f1f1f1;
+        }
+
+        .item-cardapio {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-add {
+            background: #ffbb3b;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #121212;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #ffa000;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOTÃO DE INSTALAÇÃO DO APP -->
+    <div id="painel-instalacao" style="display: none; text-align: center; background: rgba(255, 187, 59, 0.18); border: 1px solid #ffbb3b; padding: 16px; border-radius: 14px; max-width: 620px; margin: 20px auto 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.35);">
+        <p style="margin: 0 0 10px 0; font-weight: 700; color: #ffbb3b; font-size: 18px;">📱 Instale nosso app no seu celular</p>
+        <p style="margin: 0 0 14px 0; color: #f5f5f5; font-size: 14px;">Clique no botão abaixo para instalar. Isso deixa o app pronto na sua tela inicial.</p>
+        <button id="btn-instalar" style="background: linear-gradient(135deg, #ffbb3b, #ffa000); color: #121212; border: none; padding: 12px 26px; font-weight: 800; border-radius: 10px; cursor: pointer; font-size: 16px; box-shadow: 0 6px 16px rgba(255, 176, 60, 0.4);">Instalar App</button>
+    </div>
+
+    <!-- TELA DE CADASTRO INICIAL -->
+    <div id="tela-cadastro" class="caixa-transparente" style="text-align: center; margin-top: 40px;">
+        <h2>🍔 Bem-vindo à Lanchonete!</h2>
+        <p>Para começar, por favor digite o seu nome:</p>
+        <input type="text" id="nome-cliente" placeholder="Seu nome completo" style="padding: 12px; width: 80%; border-radius: 8px; border: none; margin-bottom: 15px; font-size: 16px;">
+        <br>
+        <button onclick="salvarNome()" style="padding: 12px 30px; background: #ffbb3b; border: none; font-weight: bold; border-radius: 8px; cursor: pointer; font-size: 16px;">Acessar Cardápio</button>
+    </div>
+
+    <!-- TELA PRINCIPAL -->
+    <div id="tela-principal" style="display: none;">
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span id="saudacao-usuario" style="color: #ffbb3b; font-weight: bold; font-size: 18px; display: block; margin-bottom: 10px;"></span>
+        </div>
+
+        <div class="caixa-boas-vindas">
+            <h1>olá, seja bem-vindo ao nosso delivery!</h1>
+            <h2>escolha o seu lanche ou bebida favorita abaixo.</h2>
+            <p>cardápio variado, preparado com ingredientes frescos e muita qualidade para você!</p>
+        </div>
+
+        <div class="caixa-transparente">
+            <h2>🍔 Nossos Lanches</h2>
+            
+            <div class="item-cardapio">
+                <div>
+                    <h3>X-Salada Especial</h3>
+                    <p>Pão, carne artesanal, queijo, alface e tomate.</p>
+                    <p><strong>R$ 25,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('X-Salada Especial', 25)" class="btn-add">+</button>
+            </div>
+
+            <div class="item-cardapio">
+                <div>
+                    <h3>X-Bacon Duplo</h3>
+                    <p>Pão, duas carnes, muito bacon crocante e cheddar.</p>
+                    <p><strong>R$ 35,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('X-Bacon Duplo', 35)" class="btn-add">+</button>
+            </div>
+        </div>
+
+        <div class="caixa-transparente">
+            <h2>🥤 Bebidas & Acompanhamentos</h2>
+            
+            <div class="item-cardapio">
+                <div>
+                    <h3>Coca-Cola 350ml</h3>
+                    <p>Gelada, lata bem trincando.</p>
+                    <p><strong>R$ 6,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('Coca-Cola 350ml', 6)" class="btn-add">+</button>
+            </div>
+
+            <div class="item-cardapio">
+                <div>
+                    <h3>Batata Frita Crocante</h3>
+                    <p>Porção individual com cheddar e bacon.</p>
+                    <p><strong>R$ 18,00</strong></p>
+                </div>
+                <button onclick="adicionarItem('Batata Frita Crocante', 18)" class="btn-add">+</button>
+            </div>
+        </div>
+
+        <div class="caixa-transparente">
+            <h2>🛒 Seu Carrinho</h2>
+            <p>Total de itens: <span id="quantidade">0</span></p>
+            <p><strong>Valor Total: <span id="valorTotal">R$ 0,00</span></strong></p>
+            
+            <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.2); margin: 20px 0;">
+            
+            <h3>Forma de Entrega</h3>
+            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                <input type="radio" name="tipo-entrega" value="retirada" onclick="mudarEntrega('retirada')"> Retirar no local
+            </label>
+            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                <input type="radio" name="tipo-entrega" value="delivery" onclick="mudarEntrega('delivery')"> Entrega via GPS / Endereço
+            </label>
+
+            <div id="area-gps" style="display: none; margin-top: 15px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+                <button onclick="pegarLocalizacao()" style="padding: 10px 15px; background: #3498db; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">📍 Usar minha localização exata (GPS)</button>
+                <p id="status-localizacao" style="margin-top: 8px; font-size: 14px; color: #aaa;"></p>
+            </div>
+
+            <button onclick="finalizarPedido()" style="width: 100%; margin-top: 20px; padding: 15px; background: #2ecc71; color: white; border: none; font-weight: bold; border-radius: 8px; font-size: 16px; cursor: pointer;">Finalizar Pedido no WhatsApp</button>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // REGISTRO DO SERVICE WORKER (Essencial para o App)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+            .then(() => console.log('Service Worker registrado com sucesso!'))
+            .catch((err) => console.log('Erro ao registrar Service Worker:', err));
+        }
+
+        // LÓGICA DO BOTÃO DE INSTALAÇÃO
+        let deferredPrompt;
+        const painelInstalacao = document.getElementById('painel-instalacao');
+        const btnInstalar = document.getElementById('btn-instalar');
+
+        function mostrarBotaoInstalacao() {
+            painelInstalacao.style.display = 'block';
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            mostrarBotaoInstalacao();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            painelInstalacao.style.display = 'none';
+            console.log('PWA instalada com sucesso!');
+        });
+
+        btnInstalar.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('Usuário aceitou instalar o app');
+                }
+                deferredPrompt = null;
+                painelInstalacao.style.display = 'none';
+            } else {
+                alert('A instalação não está disponível agora. Neste navegador, o botão pode aparecer no menu do Chrome/Edge ou no prompt do sistema. Se estiver em modo de teste, abra em HTTPS ou em localhost e confirme a instalação.');
+            }
+        });
+
+        // LÓGICA DO SISTEMA DA LANCHONETE
+        let totalValor = 0;
+        let qtdItens = 0;
+        let carrinhoItens = [];
+        let enderecoCliente = "";
+
+        function salvarNome() {
+            let nome = document.getElementById("nome-cliente").value;
+            if(nome.trim() === "") {
+                alert("Por favor, digite o seu nome!");
+                return;
+            }
+            localStorage.setItem("nomeCliente", nome);
+            document.getElementById("tela-cadastro").style.display = "none";
+            document.getElementById("tela-principal").style.display = "block";
+            document.getElementById("saudacao-usuario").innerText = "Olá, " + nome + "!";
+        }
+
+        window.onload = function() {
+            let salvo = localStorage.getItem("nomeCliente");
+            if(salvo) {
+                document.getElementById("tela-cadastro").style.display = "none";
+                document.getElementById("tela-principal").style.display = "block";
+                document.getElementById("saudacao-usuario").innerText = "Olá, " + salvo + "!";
+            }
+        }
+
+        function adicionarItem(nome, preco) {
+            qtdItens++;
+            totalValor += preco;
+            carrinhoItens.push(nome);
+            document.getElementById("quantidade").innerText = qtdItens;
+            document.getElementById("valorTotal").innerText = "R$ " + totalValor.toFixed(2);
+        }
+
+        function mudarEntrega(tipo) {
+            let areaGps = document.getElementById("area-gps");
+            if(tipo === 'delivery') {
+                areaGps.style.display = "block";
+            } else {
+                areaGps.style.display = "none";
+                enderecoCliente = "Retirada no balcão";
+            }
+        }
+
+        async function pegarLocalizacao() {
+            const status = document.getElementById("status-localizacao");
+            if (!navigator.geolocation) {
+                status.innerText = "Seu navegador não suporta GPS.";
+                return;
+            }
+
+            if (navigator.permissions && navigator.permissions.query) {
+                try {
+                    const permission = await navigator.permissions.query({ name: 'geolocation' });
+                    if (permission.state === 'denied') {
+                        status.innerText = "Permissão de localização negada. Ative o GPS nas configurações do navegador.";
+                        return;
+                    }
+                } catch (error) {
+                    console.log('Permissão de geolocalização não pôde ser consultada:', error);
+                }
+            }
+
+            status.innerText = "Buscando localização exata...";
+            navigator.geolocation.getCurrentPosition((position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                enderecoCliente = `Lat: ${lat}, Lon: ${lon} (Google Maps: https://maps.google.com/?q=${lat},${lon})`;
+                status.innerText = "Localização obtida com sucesso! 📍";
+            }, () => {
+                status.innerText = "Não foi possível obter sua localização. Permita o acesso ao GPS.";
+            });
+        }
+
+        function finalizarPedido() {
+            let nome = localStorage.getItem("nomeCliente");
+            if(carrinhoItens.length === 0) {
+                alert("Adicione pelo menos um item ao carrinho!");
+                return;
+            }
+            let texto = `*Novo Pedido - Lanchonete*%0A*Cliente:* ${nome}%0A*Itens:* ${carrinhoItens.join(', ')}%0A*Total:* R$ ${totalValor.toFixed(2)}%0A*Entrega:* ${enderecoCliente}`;
+            let numeroDono = "556798381864"; 
+            window.open(`https://api.whatsapp.com/send?phone=${numeroDono}&text=${texto}`, '_blank');
+        }
+    </script>
+</body>
+</html>
